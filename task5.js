@@ -1,22 +1,22 @@
 function longestCommonPrefix(strs) {
   if (strs.length === 0) return '';
 
-  let prefix = strs[0];
+  let suffix = strs[0];
 
   for (let i = 1; i < strs.length; i++) {
     const word = strs[i];
 
-    while (!word.startsWith(prefix)) {
-      prefix = prefix.slice(0, prefix.length - 1);
+    while (!word.endsWith(suffix)) {
+      suffix = suffix.slice(1);
       
-      if (prefix.length < 2) {
+      if (suffix.length < 2) {
         return "";
       }
     }
   }
 
-  return prefix;
+  return suffix;
 }
 
-console.log(longestCommonPrefix(['flower', 'flow', 'flight'])); 
-console.log(longestCommonPrefix(['собака', 'гоночная машина', 'машина'])); 
+console.log(longestCommonPrefix(["цветок","поток","хлопок"])); 
+console.log(longestCommonPrefix(["собака", "гоночная машина", "машина"])); 
