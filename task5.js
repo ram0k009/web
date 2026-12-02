@@ -1,4 +1,4 @@
-function longestCommonPrefix(strs) {
+function longestCommonSuffix(strs) {
   if (strs.length === 0) return '';
 
   let suffix = strs[0];
@@ -18,5 +18,5 @@ function longestCommonPrefix(strs) {
   return suffix;
 }
 
-console.log(longestCommonPrefix(["цветок","поток","хлопок"])); 
-console.log(longestCommonPrefix(["собака", "гоночная машина", "машина"])); 
+console.log(longestCommonSuffix(["цветок","поток","хлопок"])); 
+console.log(longestCommonSuffix(["собака", "гоночная машина", "машина"])); 
