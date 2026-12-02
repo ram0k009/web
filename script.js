@@ -13,7 +13,6 @@ function init() {
             {
                 name: 'Мойки',
                 hasChildren: true,
-                //массив описывающий вложенные папки
                 items: [
                     {
                         name: 'Ulgran',
@@ -60,20 +59,16 @@ function init() {
     items.init()
 
     function ListItems(el, data) {
-        this.el = el; //список, в который будет вставлять хтмл код
-        this.data = data;//данные для отрисовки списка
-        //метод, который будет обрабатывать клики по стрелкам
+        this.el = el; 
+        this.data = data;
+        
         this.init = function () {
             //обработчик клика по стрелке
             this.el.addEventListener('click', (event) => {
-                //ищет ближайший элемент с атрибутом data-open, начиная с элемента, по котору кликнули
-                //если такой элемент найден, то вовзращает его, если нет, то возвращает null
                 const arrow = event.target.closest('[data-open]');
-                //если стрелка найдена(нажата), то ищем родителя, у которого есть атрибут data-parent и вызываем метод toggleItems
-                //то есть папку, которой принадлежит нажатая стрелка
+                
                 if (arrow) {
                     const parent = arrow.closest('[data-parent]');
-                    //метод toggleItems будет открывать или закрывать вложенные элементы
                     this.toggleItems(parent);
                 }
             });
@@ -87,16 +82,14 @@ function init() {
         //метод, который отвечает за отрисовку элементов, которые имеют вложенные элементы
         //он рекурсивно вызывает сам себя, пока не дойдет до элементов, у которых нет вложенных элементов
         this.renderParent = function (data) {
-            //переменная, в которую будет записываться хтмл код для вложенных элементов
             let html = '';
 
             for (let i = 0; i < data.items.length; i++) {
                 const item = data.items[i];
-                //если у элемента есть вложенные элементы, то вызываем метод renderParent, который вернет хтмл код для вложенных элементов
+    
                 if (item.hasChildren) {
                     html += this.renderParent(item); 
                 } else {
-                    //если нет вложенных элементов, то вызываем метод renderChildren
                     html += this.renderChildren(item); 
                 }
             }
