@@ -1,6 +1,4 @@
 function longestCommonSuffix(strs) {
-  if (strs.length === 0) return '';
-
   let suffix = strs[0];
 
   for (let i = 1; i < strs.length; i++) {
